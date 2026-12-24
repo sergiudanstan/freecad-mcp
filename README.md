@@ -7,6 +7,21 @@
 
 MCP (Model Context Protocol) server for FreeCAD parametric 3D CAD modeling. Provides 165 tools across 15 modules for document management, primitives, booleans, sketching, part design, meshing, FEM, BIM, and more.
 
+**[Release downloads](https://github.com/sergiudanstan/freecad-mcp/releases)** · [Tool catalogue](#tool-modules) · [Threat model](SECURITY.md) · [Version history](CHANGELOG.md)
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[Trusted MCP client] <-->|MCP over stdio| B[TypeScript server]
+  B --> C[Tool schemas and argument validation]
+  C --> D{FreeCAD bridge}
+  D -->|GUI socket with local token| E[FreeCAD GUI macro]
+  D -->|Headless process| F[freecadcmd]
+```
+
+The server translates validated CAD tool arguments into FreeCAD operations. GUI and headless modes are alternatives; neither provides a security sandbox. Use a trusted client and a dedicated directory for CAD work, and review file-changing operations before executing them.
+
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/) >= 18
@@ -17,7 +32,7 @@ MCP (Model Context Protocol) server for FreeCAD parametric 3D CAD modeling. Prov
 ```bash
 git clone https://github.com/sergiudanstan/freecad-mcp.git
 cd freecad-mcp
-npm install
+npm ci --ignore-scripts
 npm run build
 ```
 
@@ -137,7 +152,13 @@ See [SECURITY.md](SECURITY.md) for the threat model and vulnerability reporting.
 
 ## Development
 
-`npm ci && npm test` builds the server and runs the tests (no FreeCAD needed). See [CONTRIBUTING.md](CONTRIBUTING.md) for branches and releases, [SECURITY.md](SECURITY.md) for reporting vulnerabilities, and [CHANGELOG.md](CHANGELOG.md) for history.
+```sh
+npm ci --ignore-scripts
+npm test
+npm audit --audit-level=low
+```
+
+The tests cover the tool registry, validation, generated code, bridge behavior, macro harness and README/version consistency. CI uses Node.js 24 and checks the macro syntax. The tests do not require a live FreeCAD installation; they do not establish GUI compatibility, physical manufacturing accuracy or safety. See [CONTRIBUTING.md](CONTRIBUTING.md) for branches and releases, [SECURITY.md](SECURITY.md) for reporting vulnerabilities, and [CHANGELOG.md](CHANGELOG.md) for history.
 
 ## License
 

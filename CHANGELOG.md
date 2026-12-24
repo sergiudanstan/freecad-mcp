@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-24
+
+### Security
+- Updated the locked `cross-spawn` and `hono` dependencies to address npm audit findings.
+
+### Changed
+- Consolidated the reviewed MCP SDK, TypeScript, Node type and pinned setup-node action updates.
+- Clarified architecture, trust boundaries and reproducible verification in the README.
+
 ## [3.0.0] - 2026-11-28
 
 Major version: file paths must now be absolute in every tool that takes one.
@@ -171,7 +180,7 @@ headless; the code itself is unchanged from the 1.0.0 source release below.
 - Added file path traversal prevention for import/export operations
 - Added security warning to `freecad_execute_python` tool description
 
-[Unreleased]: https://github.com/sergiudanstan/freecad-mcp/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/sergiudanstan/freecad-mcp/compare/v3.0.1...HEAD
 [3.0.0]: https://github.com/sergiudanstan/freecad-mcp/compare/v2.0.0...v3.0.0
 [2.0.0]: https://github.com/sergiudanstan/freecad-mcp/compare/v1.2.0...v2.0.0
 [1.2.0]: https://github.com/sergiudanstan/freecad-mcp/compare/v1.1.3...v1.2.0
