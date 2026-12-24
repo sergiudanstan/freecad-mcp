@@ -73,7 +73,7 @@ class FreeCADMCPServer {
     this.server = new Server(
       {
         name: 'freecad-mcp',
-        version: '3.0.0',
+        version: '3.0.1',
       },
       {
         capabilities: {
@@ -172,7 +172,7 @@ class FreeCADMCPServer {
     const transport = new StdioServerTransport();
     await this.server.connect(transport);
     console.error(
-      `FreeCAD MCP Server v3.0.0 running (cmd: ${FREECAD_CMD}, tools: ${ALL_TOOLS.length})`
+      `FreeCAD MCP Server v3.0.1 running (cmd: ${FREECAD_CMD}, tools: ${ALL_TOOLS.length})`
     );
   }
 }
